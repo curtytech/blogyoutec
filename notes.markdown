@@ -32,4 +32,4 @@ php artisan storage:link
 cd ~/domains/nome-do-dominio/public_html
 ln -s /home/u233139548/domains/cardapiovirtual.space/storage/app/public storage
 
-ln -s /home/u233139548/domains/you.tec.br/public_html/card/storage/app/public storage
+ln -s /home/u233139548/domains/you.tec.br/public_html/blog/storage/app/public storage
