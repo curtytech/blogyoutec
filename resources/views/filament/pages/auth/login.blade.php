@@ -1,7 +1,18 @@
-<form wire:submit.prevent="authenticate">
-    {{ $this->form }}
+<x-filament-panels::page.simple>
+    <x-slot name="subheading">
+        Entre com suas credenciais para gerenciar o conteúdo do blog.
+    </x-slot>
 
-    <div class="mt-4">
-        <button type="submit">Entrar</button>
-    </div>
-</form>
+    {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, scopes: $this->getRenderHookScopes()) }}
+
+    <x-filament-panels::form id="form" wire:submit="authenticate">
+        {{ $this->form }}
+
+        <x-filament-panels::form.actions
+            :actions="$this->getCachedFormActions()"
+            :full-width="$this->hasFullWidthFormActions()"
+        />
+    </x-filament-panels::form>
+
+    {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, scopes: $this->getRenderHookScopes()) }}
+</x-filament-panels::page.simple>
